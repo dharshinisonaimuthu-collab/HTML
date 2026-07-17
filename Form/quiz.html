@@ -1,0 +1,172 @@
+<html>
+<body>
+<font face="Poppins Extrabold">
+<br>
+<center> <b> <h1> Tech Trends Quiz </h1> </b>
+</center>
+<table>
+<tr>
+<td> Mail ID </td>
+<td> : </td>
+<td><input type ="text" ></td> <br><br>
+</tr>
+
+<tr>
+<td> Name </td>
+<td> : </td>
+<td><input type ="text"></td> <br><br>
+</tr>
+
+<tr>
+<td> Select Course </td>
+<td> : </td>
+<td>
+<select>
+<option>Select Course</option>
+<option>B.Sc CS</option>
+<option>B.Sc CS with Cog </option>
+<option>B.Sc CS with AI</option>
+</select><br> <br>
+</tr>
+</table>
+
+<hr>
+<form>
+Answer all the questions <br><br>
+<ol>
+<li>Which field focuses on creating models capable of generating new text, images, or code based on training data?</li>
+<ul>
+<li><input type="radio" name="q1" value="a">a) Bioinformatics </li>
+<li><input type="radio" name="q1" value="b">b) Generative AI</li>
+<li><input type="radio" name="q1" value="c">c) Quantum Computing</li>
+<li><input type="radio" name="q1" value="d">d) Database Administration</li>
+</ul>
+<br>
+<li>What trending computing paradigm processes data closer to the location where it is collected rather than relying on a centralized cloud?  </li>
+<ul>
+<li><input type="radio" name="q2" value="a">a)Mainframe Computing </li>
+<li><input type="radio" name="q2" value="b">b)Grid Computing </li>
+<li><input type="radio" name="q2" value="c">c)Edge Computing</li>
+<li><input type="radio" name="q2" value="d">d)Centralized Archiving</li>
+</ul>
+<br>
+<li>Which technology utilizes principles of physics like superposition and entanglement to solve complex math problems exponentially faster?  </li>
+<ul>
+<li><input type="radio" name="q3" value="a">a)Quantum Computing </li>
+<li><input type="radio" name="q3" value="b">b)Optical Networks </li>
+<li><input type="radio" name="q3" value="c">c)Silicon Photonics </li>
+<li><input type="radio" name="q3" value="d">d)Nano-Mechanics </li>
+</ul>
+<br>
+<li>What cybersecurity framework operates on the strict principle of "never trust, always verify" regardless of where the request originates?  </li>
+<ul>
+<li><input type="radio" name="q4" value="a">a)Firewalled Trust </li>
+<li><input type="radio" name="q4" value="b">b)Zero Trust Architecture </li>
+<li><input type="radio" name="q4" value="c">c)Perimeter Defense </li>
+<li><input type="radio" name="q4" value="d">d)Symmetric Cryptography</li>
+</ul>
+<br>
+<li>Large Language Models (LLMs) like GPT-4 and Claude are primarily built on which deep learning architecture?  </li>
+<ul>
+<li><input type="radio" name="q5" value="a">a) Recurrent Neural Networks (RNN) </li>
+<li><input type="radio" name="q5" value="b">b)Convolutional Neural Networks (CNN) </li>
+<li><input type="radio" name="q5" value="c">c)Transformer Architecture </li>
+<li><input type="radio" name="q5" value="d">d)Support Vector Machines (SVM) </li>
+</ul>
+<br>
+<li>Which practice bridges software development and IT operations to shorten the systems development life cycle and provide continuous delivery?  </li>
+<ul>
+<li><input type="radio" name="q6" value="a">a)Agile Management </li>
+<li><input type="radio" name="q6" value="b">b)Scrum Architecture </li>
+<li><input type="radio" name="q6" value="c">c)DevOps </li>
+<li><input type="radio" name="q6" value="d">d)Systems Engineering </li>
+</ul>
+<br>
+<li>What tech field involves creating physical networks of everyday objects embedded with sensors and software to exchange data over the internet?  </li>
+<ul>
+<li><input type="radio" name="q7" value="a">a)Internet of Things (IoT) </li>
+<li><input type="radio" name="q7" value="b">b)Cyber-Physical Hardware </li>
+<li><input type="radio" name="q7" value="c">c)Smart Grid Engineering </li>
+<li><input type="radio" name="q7" value="d">d)Mesh Networkingi </li>
+</ul>
+<br>
+<li>What decentralized ledger technology underpins cryptocurrencies and secure, tamper-proof record-keeping?  </li>
+<ul>
+<li><input type="radio" name="q8" value="a">a)Relational Databases </li>
+<li><input type="radio" name="q8" value="b">b)Blockchain </li>
+<li><input type="radio" name="q8" value="c">c)NoSQL Architecture </li>
+<li><input type="radio" name="q8" value="d">d)Graph Databases </li>
+</ul>
+<br>
+<li>Which growing field combines computer science, statistics, and machine learning to analyze massive structures of complex unstructured data?  </li>
+<ul>
+<li><input type="radio" name="q9" value="a">a)Data Science </li>
+<li><input type="radio" name="q9" value="b">b)Information Systems </li>
+<li><input type="radio" name="q9" value="c">c)Cloud Administration </li>
+<li><input type="radio" name="q9" value="d">d)Enterprise Computing </li>
+</ul>
+<br>
+<li>What discipline focuses on teaching autonomous agents how to make decisions by rewarding desired behaviors and punishing undesired ones?  </li>
+<ul>
+<li><input type="radio" name="q10" value="a">a)Supervised Learning </li>
+<li><input type="radio" name="q10" value="b">b) Unsupervised Learning </li>
+<li><input type="radio" name="q10" value="c">c)Reinforcement Learning </li>
+<li><input type="radio" name="q10" value="d">d) Evolutionary Computation </li>
+</ul>
+</ol>
+<br>
+<pre>
+<input type="submit" value="Submit" onclick="CalculateMark()">
+</pre>
+<script>
+function CalculateMark(){
+const answer={
+q1:document.querySelector('input[name="q1"]:checked').value,
+q2:document.querySelector('input[name="q2"]:checked').value,
+q3:document.querySelector('input[name="q3"]:checked').value,
+q4:document.querySelector('input[name="q4"]:checked').value,
+q5:document.querySelector('input[name="q5"]:checked').value,
+q6:document.querySelector('input[name="q6"]:checked').value,
+q7:document.querySelector('input[name="q7"]:checked').value,
+q8:document.querySelector('input[name="q8"]:checked').value,
+q9:document.querySelector('input[name="q9"]:checked').value,
+q10:document.querySelector('input[name="q10"]:checked').value
+};
+let score=0;
+if(answer.q1==='b'){
+score++;
+}
+if(answer.q2==='c'){
+score++;
+}
+if(answer.q3==='a'){
+score++;
+}
+if(answer.q4==='b'){
+score++;
+}
+if(answer.q5==='c'){
+score++;
+}
+if(answer.q6==='c'){
+score++;
+}
+if(answer.q7==='a'){
+score++;
+}
+if(answer.q8==='b'){
+score++;
+}
+if(answer.q9==='a'){
+score++;
+}
+if(answer.q10==='c'){
+score++;
+}
+confirm("Your Score is " +score);
+}
+</script>
+</form>
+</font>
+</body>
+</html>
