@@ -1,0 +1,219 @@
+<html>
+<head>
+<title>Student Club Registration Form</title>
+
+<script>
+function registerForm()
+{
+var name = document.getElementById("fullname").value;
+if(name == "")
+{
+alert("Please enter your Full Name.");
+return false;
+}
+var choice = confirm("Do you want to submit the Registration Form?");
+if(choice == true)
+{
+var language = prompt("Enter your Favourite Programming Language:");
+alert("Registration Successful!\n\n" +"Name : " + name +"\nFavourite Language : " + language);
+return true;
+}
+else
+{
+alert("Registration Cancelled!");
+return false;
+}
+}
+function customButton()
+{
+ alert("Welcome to the Student Club Registration Form!");
+ }
+</script>
+
+</head>
+
+<body bgcolor="pink">
+
+<center>
+<h1>STUDENT CLUB REGISTRATION FORM</h1>
+<p>Fill in your details to become a member.</p>
+</center>
+
+<hr>
+
+<form onsubmit="return registerForm()">
+
+<h2>1. Personal Details</h2>
+
+<table>
+
+<tr>
+<td>Full Name</td>
+<td>:</td>
+<td><input type="text" id="fullname" name="fullname"></td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td>:</td>
+<td><input type="email" name="email"></td>
+</tr>
+
+<tr>
+<td>Phone Number</td>
+<td>:</td>
+<td><input type="tel" name="phone"></td>
+</tr>
+
+<tr>
+<td>Date of Birth</td>
+<td>:</td>
+<td><input type="date" name="dob"></td>
+</tr>
+
+<tr>
+<td>Gender</td>
+<td>:</td>
+<td>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</td>
+</tr>
+
+<tr>
+<td>Address</td>
+<td>:</td>
+<td>
+<textarea rows="4" cols="30"></textarea>
+</td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>2. Academic Details</h2>
+
+<table>
+
+<tr>
+<td>Department</td>
+<td>:</td>
+<td>
+<select>
+<option>Select Department</option>
+<option>BCA</option>
+<option>B.Sc Computer Science</option>
+<option>B.Com</option>
+<option>BBA</option>
+<option>MCA</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Year</td>
+<td>:</td>
+<td>
+<select>
+<option>Choose Year</option>
+<option>I Year</option>
+<option>II Year</option>
+<option>III Year</option>
+<option>Final Year</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Skills</td>
+<td>:</td>
+<td>
+<input type="checkbox"> HTML
+<input type="checkbox"> CSS
+<input type="checkbox"> Java
+<input type="checkbox"> Python
+</td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>3. Login Details</h2>
+
+<table>
+
+<tr>
+<td>Username</td>
+<td>:</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Password</td>
+<td>:</td>
+<td><input type="password"></td>
+</tr>
+
+<tr>
+<td>Confirm Password</td>
+<td>:</td>
+<td><input type="password"></td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>4. Additional Information</h2>
+
+<table>
+
+<tr>
+<td>Upload ID Card</td>
+<td>:</td>
+<td><input type="file"></td>
+</tr>
+
+<tr>
+<td>How did you hear about us?</td>
+<td>:</td>
+<td>
+<select>
+<option>Select</option>
+<option>Friends</option>
+<option>College Notice</option>
+<option>Social Media</option>
+<option>Faculty</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Comments</td>
+<td>:</td>
+<td>
+<textarea rows="4" cols="30"></textarea>
+</td>
+</tr>
+
+</table>
+
+<hr>
+
+<center>
+
+<input type="submit" value="Register">
+
+<input type="reset" value="Reset">
+
+<input type="button" value="Click Here" onclick="customButton()">
+
+</center>
+
+</form>
+
+</body>
+</html>

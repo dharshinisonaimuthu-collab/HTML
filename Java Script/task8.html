@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ CyberQuest: The Ultimate Tech Quiz ⚡</title>
+    <style>
+        /* --- Cyberpunk Theme & Core Styles --- */
+        :root {
+            --bg-color: #0d0e15;
+            --card-bg: #161925;
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff007f;
+            --neon-green: #39ff14;
+            --text-main: #ffffff;
+            --text-dim: #8a92b2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 20% 20%, rgba(255, 0, 127, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(0, 240, 255, 0.15) 0px, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--text-dim);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--neon-pink);
+            box-shadow: 0 0 20px var(--neon-pink);
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(240, 240, 255, 0.1);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-card:hover {
+            background: rgba(0, 240, 255, 0.08);
+            border-color: var(--neon-cyan);
+            transform: translateX(5px);
+        }
+
+        .option-card.selected {
+            border-color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.1);
+        }
+
+        .results-score {
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--neon-green);
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+            margin: 20px 0;
+        }
+
+        .feedback-text {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .greeting {
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- STAGE 1: NEON LOGIN SCREEN -->
+    <div id="login-box" class="card">
+        <h1>CYBERQUEST</h1>
+        <p class="subtitle">Hack into the mainframe quiz system</p>
+        
+        <div class="form-group">
+            <label for="username">Agent Username</label>
+            <input type="text" id="username" placeholder="Type anything here..." autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="password">Access Passkey</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        
+        <!-- Clicking this instantly opens the quiz layout -->
+        <button type="button" onclick="loginAndOpenQuiz()" class="btn">Initiate Boot</button>
+    </div>
+
+    <!-- STAGE 2: LIVE QUIZ ENGINE -->
+    <div id="quiz-box" class="card hidden">
+        <div class="quiz-header">
+            <span id="user-display" class="greeting">Agent: </span>
+            <span id="question-counter" style="color: var(--neon-pink);">01 / 10</span>
+        </div>
+        
+        <div class="progress-bar-container">
+            <div id="progress" class="progress-bar"></div>
+        </div>
+
+        <div id="question-container">
+            <p id="question-text" class="question-text">Loading secure query...</p>
+            <div id="options-grid" class="options-grid"></div>
+        </div>
+    </div>
+
+    <!-- STAGE 3: RESULTS DASHBOARD -->
+    <div id="result-box" class="card hidden">
+        <h1>MISSION COMPLETE</h1>
+        <p class="subtitle">Performance analysis compiled</p>
+        
+        <div id="score-display" class="results-score">0/10</div>
+        <p id="feedback-message" class="feedback-text"></p>
+        
+        <button type="button" onclick="restartQuiz()" class="btn">Re-run Simulation</button>
+    </div>
+
+</div>
+
+<script>
+    let currentAgent = "";
+    let currentQuestionIndex = 0;
+    let userScore = 0;
+
+    const quizDatabase = [
+        {
+            question: "Which of the following is considered the true 'brain' of any computer system?",
+            options: ["Hard Drive", "Central Processing Unit (CPU)", "RAM", "Graphics Card"],
+            correct: 1
+        },
+        {
+            question: "In web coding, what core technology gives a website its structural layout?",
+            options: ["CSS", "JavaScript", "HTML", "PHP"],
+            correct: 2
+        },
+        {
+            question: "What does the 'S' stand for in the secure internet protocol 'HTTPS'?",
+            options: ["System", "Secure", "Server", "Speed"],
+            correct: 1
+        },
+        {
+            question: "Which insect inspired the tech term used for a software glitch or 'bug'?",
+            options: ["Moth", "Beetle", "Ant", "Fly"],
+            correct: 0
+        },
+        {
+            question: "What language is natively read and processed by web browsers to create interactivity?",
+            options: ["Python", "C++", "Java", "JavaScript"],
+            correct: 3
+        },
+        {
+            question: "Which planetary animal logo represents the famous open-source web browser Firefox?",
+            options: ["Red Panda", "Fire Fox", "Arctic Fox", "Leopard"],
+            correct: 0
+        },
+        {
+            question: "What is the global cloud network nickname for the physical system infrastructure of the Internet?",
+            options: ["The Grid", "The Motherboard", "The Web", "The Cloud"],
+            correct: 3
+        },
+        {
+            question: "Which basic unit represents the single smallest point of color on a digital screen?",
+            options: ["Bit", "Pixel", "Vector", "Node"],
+            correct: 1
+        },
+        {
+            question: "What storage type temporarily holds data currently in active use by the CPU?",
+            options: ["SSD", "ROM", "RAM", "Flash Drive"],
+            correct: 2
+        },
+        {
+            question: "What programming punctuation symbol is famously used to end lines of code in languages like Java or C++?",
+            options: [": (Colon)", ", (Comma)", ". (Period)", "; (Semicolon)"],
+            correct: 3
+        }
+    ];
+
+    function loginAndOpenQuiz() {
+        let nameInput = document.getElementById("username").value.trim();
+        
